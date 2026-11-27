@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<title>지금 뜬 발행어음 특판 모음 · 삐요</title>
+<meta name="description" content="넣을 금액만 넣으면 지금 가입할 수 있는 증권사 발행어음 특판을 금리 높은 순으로 보여주는 표. 금리 · 기간 · 금액 한도 · 조건 정리. 2026년 11월 27일 확인.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<style>
+  @font-face{font-family:'GmarketSans'; font-weight:500; font-display:swap; src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansMedium.woff') format('woff')}
+  @font-face{font-family:'GmarketSans'; font-weight:700; font-display:swap; src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansBold.woff') format('woff')}
+  :root{
+    --ink:#1A1A1A; --sub:#3B3934; --line:#1A1A1A; --hair:#E6E3DC;
+    --blue:#2E4BFF; --blue-soft:#EDF0FF; --red:#E02020;
+    --yel:#FFF6C2; --bg:#FFFFFF; --soft:#FAF9F6; --green:#D9F2E4;
+  }
+  *{box-sizing:border-box; margin:0; padding:0}
+  body{font-family:'GmarketSans',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif; font-weight:500;
+    background:var(--bg); color:var(--ink); line-height:1.7; font-size:16px; word-break:keep-all; overflow-wrap:break-word;
+    letter-spacing:-.02em}
+  b,strong{font-weight:700}
+  .wrap{max-width:600px; margin:0 auto; padding:0 18px 80px}
+  .blue{color:var(--blue)}
+
+  header{padding:34px 0 6px}
+  .date{font-size:14px; color:var(--sub)}
+  h1{font-weight:700; font-size:clamp(34px,9.5vw,48px); line-height:1.12; letter-spacing:-.04em; margin:10px 0 14px}
+  h1 .blue{display:block}
+  .lead{font-size:17px; color:var(--sub)}
+  .lead b{color:var(--ink)}
+
+  .ask{margin-top:24px; font-weight:700; font-size:20px; letter-spacing:-.04em}
+  .ask .n{display:inline-grid; place-items:center; width:26px; height:26px; border-radius:50%; background:var(--ink); color:#fff; font-size:14px; margin-right:6px; vertical-align:2px}
+  .kinds{display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin-top:12px}
+  .kind{font:inherit; text-align:left; color:var(--ink); background:#fff; border:2.5px solid var(--line); border-radius:18px; padding:12px 16px 10px; cursor:pointer;
+    display:flex; align-items:baseline; justify-content:space-between; gap:8px}
+  .kind b{font-size:19px; letter-spacing:-.04em}
+  .kind span{font-size:14px; color:var(--sub)}
+  .kind[aria-pressed="true"]{background:var(--ink); color:#fff}
+  .kind[aria-pressed="true"] span{color:#D9D6CE}
+  .kind:focus-visible,.custom input:focus-visible{outline:3px solid var(--blue); outline-offset:2px}
+  .custom{display:flex; align-items:center; gap:10px; margin-top:12px; font-weight:700; font-size:22px; letter-spacing:-.04em}
+  .custom input{font:inherit; font-size:28px; color:var(--ink); width:200px; max-width:60vw; padding:10px 16px 6px; border:2.5px solid var(--line); border-radius:16px; background:#fff; text-align:right; font-feature-settings:"tnum"; caret-color:var(--blue)}
+  .custom input::placeholder{color:#8A867D; font-weight:500}
+  .hint{font-size:14px; color:var(--sub); margin-top:8px}
+
+  .head{margin-top:30px; padding-top:20px; border-top:2px solid var(--line); display:flex; align-items:baseline; justify-content:space-between; gap:4px 10px; flex-wrap:wrap}
+  .head h2{font-size:22px; font-weight:700; letter-spacing:-.04em}
+  .head span{font-size:14px; color:var(--sub)}
+  .note{font-size:15px; color:var(--sub); margin-top:4px}
+
+  .list{margin-top:14px; display:grid; gap:12px}
+  .card{border:2px solid var(--line); border-radius:20px; padding:16px 16px 14px}
+  .card.top{background:var(--yel)}
+  .card .hd{display:grid; grid-template-columns:1fr auto; gap:2px 12px; align-items:start}
+  .card .nm{min-width:0}
+  .card .bk{font-size:14px; color:var(--sub)}
+  .card .pd{font-weight:700; font-size:18px; letter-spacing:-.04em; line-height:1.35}
+  .card .r{font-weight:700; font-size:32px; letter-spacing:-.04em; line-height:1.1; text-align:right; white-space:nowrap; font-feature-settings:"tnum"}
+  .card .i{font-size:14px; color:var(--sub); text-align:right; white-space:nowrap; margin-top:2px}
+  .card dl{margin-top:12px; border-top:1.5px solid rgba(26,26,26,.16); padding-top:10px; display:grid; grid-template-columns:auto 1fr; gap:7px 12px; font-size:15px; line-height:1.55}
+  .card dt{font-weight:700; font-size:14px; color:var(--sub); white-space:nowrap; padding-top:1px}
+  .card dd{min-width:0}
+  .card dd b{font-size:16px}
+  .card dd .s{color:var(--sub)}
+  .card dd ul{list-style:none; margin-top:3px; display:grid; gap:2px}
+  .card dd li{padding-left:12px; position:relative}
+  .card dd li::before{content:""; position:absolute; left:1px; top:.68em; width:5px; height:5px; border-radius:50%; background:var(--ink)}
+  .card .any{display:inline-block; font-weight:700; font-size:14px; border-radius:6px; padding:2px 8px 0; margin-right:6px; background:var(--green)}
+
+  .skip{margin-top:18px; border-top:1.5px solid var(--hair); padding-top:12px}
+  .skip h3{font-size:15px; font-weight:700; letter-spacing:-.03em}
+  .skip ul{list-style:none; margin-top:6px; display:grid; gap:4px}
+  .skip li{display:flex; justify-content:space-between; gap:12px; font-size:15px}
+  .skip li span:last-child{color:var(--sub); white-space:nowrap}
+  .skip p{font-size:14px; color:var(--sub); margin-top:6px}
+  .more-line{font-size:15px; color:var(--sub); margin-top:12px}
+
+  .box{border:2px solid var(--line); border-radius:22px; padding:16px 18px 14px; margin-top:20px}
+  .box.soft{background:var(--soft); border-color:var(--hair)}
+  .box h3{font-size:17px; font-weight:700; margin-bottom:4px; letter-spacing:-.03em}
+  .box p{font-size:15px; color:var(--sub); margin-top:8px}
+  .box p b{color:var(--ink)}
+  .box ul{list-style:none; margin-top:8px; display:grid; gap:8px}
+  .box li{font-size:15px; line-height:1.55}
+  .box li b{display:block; font-size:16px}
+  .box li span{color:var(--sub)}
+
+  section.more{margin-top:38px}
+  .pill{display:inline-block; border:2.5px solid var(--line); border-radius:999px; padding:9px 18px 6px; font-size:20px; font-weight:700; letter-spacing:-.04em; background:#fff}
+  ul.dots{list-style:none; margin-top:12px; display:grid; gap:10px}
+  ul.dots li{font-size:15.5px; padding-left:16px; position:relative}
+  ul.dots li::before{content:""; position:absolute; left:0; top:.6em; width:7px; height:7px; border-radius:50%; background:var(--blue)}
+
+  footer{margin-top:44px; border-top:2px solid var(--line); padding-top:18px; font-size:14px; color:var(--sub)}
+  footer p{margin:8px 0}
+  ::selection{background:var(--yel); color:var(--ink)}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="date">2026년 11월 27일 확인 · 삐요의 특판 정리표</div>
+  <h1>지금 뜬<span class="blue">발행어음 특판</span></h1>
+  <p class="lead">기간 고르고 금액만 넣으면 <b>그 돈으로 가입되는 특판만</b> 금리 높은 순으로 보여줘.</p>
+</header>
+
+<p class="ask"><span class="n">1</span>얼마 동안 안 쓸 돈이야?</p>
+<div class="kinds" role="group" aria-label="묶어 둘 기간">
+  <button class="kind" type="button" data-k="12"><b>1년</b><span>특판 대부분</span></button>
+  <button class="kind" type="button" data-k="6"><b>6개월</b><span>두 곳뿐</span></button>
+</div>
+
+<p class="ask"><span class="n">2</span>얼마 넣을 거야?</p>
+<label class="custom" for="myamt"><input id="myamt" type="number" inputmode="numeric" min="1" step="1" value="300" placeholder="예: 300"> 만원</label>
+<p class="hint" id="hint">만원 단위로 넣어 줘. 300만원이면 300.</p>
+
+<div class="head"><h2 id="title"></h2><span>세전 · 만기 기준</span></div>
+<p class="note" id="note"></p>
+<div id="out"></div>
+
+<section class="more">
+  <span class="pill">넣기 전에 알아 둘 것</span>
+  <ul class="dots">
+    <li>여기 있는 발행어음은 모두 <b>예금자보호가 안 돼.</b> 증권사가 자기 신용으로 이자를 약속하는 상품이라, 그 증권사가 무너지면 원금을 잃을 수 있어.</li>
+    <li>금액 한도가 작아서 이자도 작아. <b>300만원을 1년 5.9%</b>로 넣으면 세전 17만 7천원, 세금 떼면 약 15만원이야.</li>
+    <li><b>선착순</b>이라 한도가 차면 날짜 전에 끝나. 가입 직전에 앱에서 금리와 판매 중인지 꼭 다시 봐.</li>
+    <li><b>만기 전에 빼면</b> 약속한 금리의 절반 아래로 깎이는 곳이 많아. 정말 안 쓸 돈만 넣어.</li>
+    <li>최근 20영업일 안에 다른 금융사에서 계좌를 만들었으면 <b>새 계좌 개설이 막힐 수 있어.</b> 여러 특판을 한 번에 잡기 어려운 이유야.</li>
+  </ul>
+</section>
+
+<footer>
+  <p>NH투자증권(나무) · 하나증권 · 한국투자증권 · 키움증권 생애최초 특판은 각 증권사 공식 이벤트 · 상품 페이지(2026년 11월 27일 조회), 신한투자증권(11월 27일) · 메리츠증권(11월 23일) · 키움증권 첫 매수(11월 17일) · 토스뱅크 연계 상품(11월 5일)은 출시 발표 보도 기준이야.</p>
+  <p>금리는 모두 세전 연이율이고, 이자에서 15.4% 세금을 떼고 받아. 6개월 이자는 181일로 계산했어. 특판은 예고 없이 끝나거나 금리가 바뀔 수 있으니 가입 전에 앱에서 꼭 다시 확인해 줘. 특정 상품을 권하는 게 아니라 금리와 조건을 모은 표야.</p>
+  <p>만든 사람 · 삐요 (@piyo_toon) · © 2026</p>
+</footer>
+</div>
+
+<script>
+// 발행어음 특판 — rates: {12: 1년 금리%, 6: 6개월 금리%}, min·max: 1인 가입 금액(만원), free: 누구나
+// amt 금액 · cond 조건(opts = 딸린 줄) · end 마감 · app 가입하는 곳 · out 중간에 빼면
+var S = [
+ {bank:'메리츠증권', name:'모음 신규 고객 특판', rates:{12:5.9}, min:100, max:300,
+  amt:'100만원~300만원', cond:'메리츠증권 계좌를 처음 만드는 사람', opts:['9월 1일~11월 22일에 모음으로 처음 만든 사람도 돼'],
+  end:'날짜 없음', endsub:'100억원 차면 끝', app:'모음 앱'},
+ {bank:'하나증권', name:'하나증권V 출시 기념 특판', rates:{12:5.7}, min:10, max:500,
+  amt:'10만원~500만원', amtsub:'나눠 넣어도 돼',
+  cond:'최근 6개월 발행어음 가입한 적 없고, 아래 둘 중 하나', opts:['7월 1일 이후 하나증권 계좌를 처음 만듦','9월 30일 기준 6개월 평균 잔고 100만원 미만'],
+  end:'11월 30일', endsub:'500억원 차면 더 일찍', app:'하나증권V 앱'},
+ {bank:'한국투자증권', name:'뱅키스 특판 발행어음', rates:{12:5.1, 6:4.8}, min:100, max:500000,
+  amt:'100만원부터',
+  cond:'영업점 계좌 없는 뱅키스 고객, 아래 셋 중 하나', opts:['올해 한국투자증권 계좌를 처음 만듦','5월 31일 기준 금융상품 잔고 10만원 미만','11월 1일 이후 ISA · 개인연금 · IMA에 100만원 이상 순입금 (넣은 돈의 5배까지)'],
+  end:'12월 31일', endsub:'한도 차면 더 일찍', app:'한국투자 앱 · 평일 8~17시', out:'90일 안에 빼면 일반 금리의 20%만'},
+ {bank:'NH투자증권', name:'나무 신규 고객 특판', rates:{12:5.05, 6:4.7}, min:100, max:300,
+  amt:'100만원~300만원', amtsub:'6개월 · 1년 합쳐서',
+  cond:'10월 1일 이후 나무증권 앱으로 NH투자증권 계좌를 처음 만든 사람',
+  end:'12월 30일', endsub:'1,500억원 차면 더 일찍', app:'나무증권 앱'},
+ {bank:'신한투자증권', name:'신한 Premier 발행어음 특판', rates:{12:5.0}, min:100, max:500,
+  amt:'100만원~500만원',
+  cond:'슈퍼SOL 앱에서 SOL LINK 계좌(은행 · 증권 통합계좌)를 만든 사람',
+  end:'날짜 없음', endsub:'100억원 차면 끝 · 11월 27일 시작', app:'신한 슈퍼SOL 앱', out:'약속한 금리의 절반 · 일부만 빼기는 안 돼'},
+ {bank:'키움증권', name:'생애최초 신규 고객 특판', rates:{12:5.0}, max:100000,
+  amt:'10억원까지',
+  cond:'키움증권 계좌를 한 번도 만든 적 없는 사람', opts:['계좌 만들고 5영업일 안에 사야 해'],
+  end:'날짜 없음', endsub:'하루 판매 한도 있음', out:'90일 안에 빼면 1.5% · 그 뒤엔 2.5%'},
+ {bank:'NH투자증권', name:'나무 특판 발행어음', rates:{12:5.0, 6:4.7}, min:1000, max:30000, free:1,
+  amt:'1,000만원~3억원',
+  cond:'나무증권 고객이면 누구나',
+  end:'12월 30일', endsub:'1,320억원 차면 더 일찍', app:'나무증권 앱'},
+ {bank:'키움증권', name:'첫 매수 한정 특판', rates:{12:4.6}, min:10000, max:100000,
+  amt:'1억원~10억원',
+  cond:'키움 계좌는 있는데 발행어음을 사 본 적 없는 사람',
+  end:'날짜 없음', endsub:'한도 차면 끝 · 11월 17일 보도 기준'}
+];
+var state = {k:12, a:300};
+
+function man(v){
+  if (v >= 10000){ var e = Math.floor(v/10000), r = Math.round(v%10000); return e + '억' + (r ? ' ' + r.toLocaleString() + '만' : '') + '원'; }
+  if (v >= 1) return (Math.round(v*10)/10).toLocaleString() + '만원';
+  return Math.round(v*10000).toLocaleString() + '원';
+}
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function pct(r){ return r.toFixed(2).replace(/0$/,'') + '%'; }
+function row(label, html){ return '<dt>' + label + '</dt><dd>' + html + '</dd>'; }
+function sub(t){ return t ? ' <span class="s">· ' + esc(t) + '</span>' : ''; }
+function card(p, k, r, iText, top){
+  var cond = (p.free ? '<span class="any">조건 없음</span>' : '') + esc(p.cond);
+  if (p.opts) cond += '<ul>' + p.opts.map(function(o){ return '<li>' + esc(o) + '</li>'; }).join('') + '</ul>';
+  var rows = row('기간', '<b>' + (k === 6 ? '6개월' : '1년') + '</b>')
+    + row('금액', '<b>' + esc(p.amt) + '</b>' + sub(p.amtsub))
+    + row('조건', cond)
+    + row('마감', '<b>' + esc(p.end) + '</b>' + sub(p.endsub))
+    + (p.app ? row('가입', esc(p.app)) : '')
+    + (p.out ? row('해지', esc(p.out)) : '');
+  return '<div class="card' + (top ? ' top' : '') + '">'
+    + '<div class="hd"><div class="nm"><div class="bk">' + esc(p.bank) + '</div><div class="pd">' + esc(p.name) + '</div></div>'
+    + '<div><div class="r">' + pct(r) + '</div><div class="i">' + iText + '</div></div></div>'
+    + '<dl>' + rows + '</dl></div>';
+}
+function skip(title, list, k, text, tail){
+  if (!list.length) return '';
+  return '<div class="skip"><h3>' + title + '</h3><ul>'
+    + list.map(function(p){ return '<li><span>' + esc(p.bank) + ' <b>' + pct(p.rates[k]) + '</b></span><span>' + text(p) + '</span></li>'; }).join('')
+    + '</ul>' + (tail ? '<p>' + tail + '</p>' : '') + '</div>';
+}
+function render(){
+  var k = state.k, a = state.a, days = k === 6 ? 181 : 365;
+  var have = S.filter(function(p){ return p.rates[k]; });
+  var fit = have.filter(function(p){ return !(p.min && a < p.min) && !(p.max && a > p.max); })
+    .map(function(p){ return {p:p, r:p.rates[k], i:a*p.rates[k]/100*days/365}; })
+    .sort(function(x, y){ return (y.r - x.r) || ((y.p.free?1:0) - (x.p.free?1:0)); });
+  var over = have.filter(function(p){ return p.max && a > p.max; }).sort(function(x, y){ return y.rates[k] - x.rates[k]; });
+  var under = have.filter(function(p){ return p.min && a < p.min; }).sort(function(x, y){ return x.min - y.min; });
+
+  document.getElementById('title').textContent = man(a) + ' · ' + (k === 6 ? '6개월' : '1년') + ' 특판 ' + fit.length + '개';
+  document.getElementById('note').textContent = k === 6
+    ? '6개월 특판은 한국투자 · NH 두 곳뿐이야. 1년 묶을 수 있으면 금리가 더 높아.'
+    : '대부분 그 증권사가 처음인 사람용이야. 조건부터 봐.';
+
+  var h = '';
+  if (fit.length){
+    var best = fit[0].r;
+    h += '<div class="list">' + fit.map(function(x){ return card(x.p, k, x.r, '이자 약 ' + man(x.i), Math.abs(x.r - best) < 1e-9); }).join('') + '</div>';
+  } else {
+    h += '<p class="more-line">이 금액으로 한 번에 넣을 수 있는 특판은 지금 없어.</p>';
+  }
+  h += skip('한도가 작아서 뺀 특판', over, k, function(p){ return man(p.max) + '까지'; }, '나눠 넣을 거면 금액을 줄여서 다시 봐.');
+  h += skip('금액을 올리면 보이는 특판', under, k, function(p){ return man(p.min) + '부터'; });
+  h += '<div class="box soft"><h3>토스뱅크 앱 「목돈 굴리기」에도 있어</h3><ul>'
+    + '<li><b>NH투자증권 · 한 번에 넣기</b><span>1년 5.0% · 6개월 4.7% · 10만원~1,000만원</span></li>'
+    + '<li><b>하나증권 · 매달 넣기</b><span>최고 6.0% · 월 10만원~200만원 · 8번 이상 넣고 만기까지 둬야 해</span></li></ul>'
+    + '<p>매달 넣기는 먼저 넣은 돈에만 이자가 오래 붙어서, 같은 6%라도 <b>실제 이자는 한 번에 넣는 특판보다 적어.</b> 11월 5일 출시 기준이라 지금 파는지는 토스뱅크 앱에서 확인해 줘.</p></div>';
+  document.getElementById('out').innerHTML = h;
+  document.querySelectorAll('.kind').forEach(function(b){ b.setAttribute('aria-pressed', String(+b.dataset.k === k)); });
+}
+document.querySelectorAll('.kind').forEach(function(b){ b.addEventListener('click', function(){ state.k = +b.dataset.k; render(); }); });
+var myamt = document.getElementById('myamt'), hint = document.getElementById('hint');
+var HINT = '만원 단위로 넣어 줘. 300만원이면 300.';
+myamt.addEventListener('input', function(){
+  var v = Math.round(+myamt.value);
+  if (!(v >= 1)) return;   // 비우거나 0이면 그대로 두기
+  if (v >= 1000000){       // 100억 이상이면 원 단위로 넣은 것으로 보고 만원으로 바꿈
+    v = Math.round(v / 10000);
+    if (!(v >= 1)) return;
+    hint.textContent = '원으로 넣은 것 같아서 ' + man(v) + '으로 계산했어.';
+  } else hint.textContent = HINT;
+  state.a = v; render();
+});
+render();
+</script>
+</body>
+</html>
